@@ -1,0 +1,1289 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DINA - Sistem Informasi Perpustakaan. Jelajahi katalog buku, cari koleksi, dan temukan referensi Anda.">
+  <title>DINA - Sistem Informasi Perpustakaan</title>
+  <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%231F6F78'/%3E%3Cpath d='M20 18h10c2.5 0 4.5 2 4.5 4.5V46c-1.2-1.2-2.8-2-4.5-2H20V18zm24 0H34c-2.5 0-4.5 2-4.5 4.5V46c1.2-1.2 2.8-2 4.5-2h10V18z' fill='white' fill-opacity='.95'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F6F8F7;
+      --bg2:#EAF4F4;
+      --teal:#1F6F78;
+      --teal-dark:#1A5C64;
+      --ink:#1E3D42;
+      --muted:#6B7C7F;
+      --line:#E3ECEC;
+      --line2:#DCE7E7;
+      --chip-line:#DCEAEA;
+      --card:#FFFFFF;
+      --danger:#C94B4B;
+      --ok:#2E9B6F;
+      --ok-bg:#EAF7F1;
+      --warn-bg:#FFF6E6;
+      --warn:#C8871E;
+      --shadow:0 8px 20px rgba(0,0,0,.05);
+      --shadow-lg:0 16px 40px rgba(30,61,66,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:'Segoe UI','PT Sans',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif;
+      background:var(--bg);
+      color:#1f2d2f;
+      min-height:100vh;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{display:block;max-width:100%}
+    button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer}
+    .hidden{display:none !important}
+
+    /* LOGIN */
+    .login-page{
+      min-height:100vh;
+      background:linear-gradient(180deg,var(--bg2) 0%, var(--bg) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .login-wrap{
+      width:100%;
+      max-width:980px;
+      display:flex;
+      align-items:center;
+      gap:32px;
+    }
+    .hero{
+      flex:1 1 0;
+      padding:8px;
+      min-width:0;
+    }
+    .hero-icon{
+      width:64px;height:64px;
+      background:var(--teal);
+      border-radius:18px;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;
+      box-shadow:0 6px 16px rgba(31,111,120,.25);
+    }
+    .hero-icon svg{width:34px;height:34px;display:block}
+    .hero h1{
+      margin:20px 0 0;
+      font-size:40px;
+      line-height:1.1;
+      font-weight:800;
+      color:var(--ink);
+      letter-spacing:-.5px;
+    }
+    .hero .subtitle{
+      margin:10px 0 0;
+      font-size:18px;
+      color:var(--teal);
+      font-weight:600;
+    }
+    .hero .desc{
+      margin:16px 0 0;
+      font-size:15px;
+      line-height:1.7;
+      color:#5f6f72;
+      max-width:520px;
+    }
+    .chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;
+      background:#fff;
+      border:1px solid var(--chip-line);
+      border-radius:30px;
+      color:var(--ink);
+      font-weight:600;
+      font-size:14px;
+    }
+    .chip svg{width:18px;height:18px;color:var(--teal);flex:0 0 auto}
+
+    .form-card{
+      width:420px;
+      flex:0 0 420px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+    .form-card h2{
+      margin:0;
+      font-size:24px;
+      font-weight:800;
+      color:var(--ink);
+    }
+    .form-card .form-sub{
+      margin:6px 0 0;
+      color:#6b6f72;
+      font-size:14px;
+    }
+    .field{margin-top:16px}
+    .field:first-of-type{margin-top:24px}
+    .label{
+      display:block;
+      font-size:13px;
+      color:#5a6a6d;
+      margin-bottom:6px;
+      font-weight:600;
+    }
+    .input-wrap{position:relative}
+    .input-wrap .icon{
+      position:absolute;left:14px;top:50%;transform:translateY(-50%);
+      width:20px;height:20px;color:#7a8a8d;pointer-events:none;
+    }
+    .input{
+      width:100%;
+      height:48px;
+      border-radius:12px;
+      border:1px solid var(--line2);
+      background:#F7FAFA;
+      padding:0 14px 0 44px;
+      font-size:15px;
+      outline:none;
+      transition:border-color .15s, box-shadow .15s, background .15s;
+    }
+    .input::placeholder{color:#9aa7a9}
+    .input:hover{border-color:#bfd3d3}
+    .input:focus{
+      border-color:var(--teal);
+      box-shadow:0 0 0 3px rgba(31,111,120,.10);
+      background:#fff;
+    }
+    .input.has-suffix{padding-right:44px}
+    .toggle-pass{
+      position:absolute;right:6px;top:50%;transform:translateY(-50%);
+      width:36px;height:36px;border:none;background:transparent;border-radius:8px;
+      display:flex;align-items:center;justify-content:center;color:#6f7f82;
+    }
+    .toggle-pass:hover{background:#f0f5f5;color:var(--ink)}
+    .toggle-pass svg{width:20px;height:20px}
+    .error-msg{
+      min-height:1.2em;
+      margin-top:6px;
+      font-size:12px;
+      color:#d44b4b;
+      padding-left:2px;
+    }
+    .form-row{
+      margin-top:4px;
+      display:flex;justify-content:flex-end;
+    }
+    .link-btn{
+      background:none;border:none;padding:8px 0;
+      color:var(--teal);font-size:14px;font-weight:600;
+      text-decoration:none;
+    }
+    .link-btn:hover{text-decoration:underline;color:var(--teal-dark)}
+    .btn-primary{
+      margin-top:8px;
+      width:100%;
+      height:50px;
+      border:none;
+      border-radius:12px;
+      background:var(--teal);
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      box-shadow:0 4px 12px rgba(31,111,120,.22);
+      transition:background .15s, transform .05s, box-shadow .15s;
+    }
+    .btn-primary:hover{background:var(--teal-dark)}
+    .btn-primary:active{transform:translateY(1px)}
+    .btn-primary:disabled{opacity:.7;cursor:default;transform:none}
+    .spinner{
+      width:20px;height:20px;border:2px solid rgba(255,255,255,.35);
+      border-top-color:#fff;border-radius:50%;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .demo-note{
+      margin:16px 0 0;
+      text-align:center;
+      font-size:12px;
+      color:#7a8688;
+      line-height:1.6;
+    }
+    /* APP */
+    .app{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+    .topbar{
+      position:sticky;top:0;z-index:40;
+      background:rgba(255,255,255,.95);
+      border-bottom:1px solid #E6ECEC;
+      backdrop-filter:saturate(120%) blur(10px);
+    }
+    .topbar-inner{
+      max-width:1280px;margin:0 auto;
+      padding:14px 28px;
+      display:flex;align-items:center;gap:20px;
+      min-height:72px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+      min-width:240px;
+    }
+    .brand-icon{
+      width:40px;height:40px;background:var(--teal);color:#fff;
+      border-radius:12px;display:flex;align-items:center;justify-content:center;
+      flex:0 0 auto;
+    }
+    .brand-icon svg{width:22px;height:22px}
+    .brand-name{
+      font-size:20px;font-weight:800;color:var(--ink);line-height:1.1;
+    }
+    .brand-sub{
+      font-size:12px;color:#6d7e81;margin-top:2px;
+    }
+    .searchbar{
+      flex:1 1 320px;
+      max-width:560px;
+      position:relative;
+      margin:0 auto;
+    }
+    .searchbar .icon{
+      position:absolute;left:16px;top:50%;transform:translateY(-50%);
+      width:20px;height:20px;color:#7b8a8d;pointer-events:none;
+    }
+    .search-input{
+      width:100%;height:46px;
+      border-radius:14px;
+      border:1px solid #DCE7E7;
+      background:#F7FAFA;
+      padding:0 42px 0 46px;
+      font-size:15px;outline:none;
+      transition:.15s;
+    }
+    .search-input:focus{
+      border-color:var(--teal);
+      box-shadow:0 0 0 3px rgba(31,111,120,.08);
+      background:#fff;
+    }
+    .search-clear{
+      position:absolute;right:8px;top:50%;transform:translateY(-50%);
+      width:30px;height:30px;border:none;background:transparent;border-radius:8px;
+      color:#7a888a;display:none;align-items:center;justify-content:center;
+    }
+    .search-clear:hover{background:#eef3f3;color:var(--ink)}
+    .search-clear.show{display:flex}
+    .search-clear svg{width:16px;height:16px}
+    .topbar-right{
+      margin-left:auto;
+      display:flex;align-items:center;gap:18px;
+    }
+    .user-greet{font-size:14px;color:#516568;white-space:nowrap}
+    .user-greet strong{color:var(--ink)}
+    .btn-ghost{
+      height:40px;padding:0 10px;
+      border:none;background:transparent;color:#5f7073;
+      font-size:14px;font-weight:600;border-radius:10px;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-ghost:hover{background:#f3f7f7;color:var(--ink)}
+    .btn-ghost svg{width:18px;height:18px}
+
+    .main{
+      flex:1;
+      width:100%;
+      max-width:1280px;
+      margin:0 auto;
+      padding:28px 28px 48px;
+    }
+
+    /* STATS */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .stat-card{
+      background:#fff;
+      border:1px solid #E6ECEC;
+      border-radius:16px;
+      padding:18px 18px;
+      display:flex;align-items:center;gap:14px;
+      box-shadow:0 1px 2px rgba(0,0,0,.02);
+    }
+    .stat-ico{
+      width:44px;height:44px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      flex:0 0 auto;
+    }
+    .stat-ico svg{width:22px;height:22px}
+    .stat-ico.teal{background:#EAF4F4;color:var(--teal)}
+    .stat-ico.green{background:#EAF7F1;color:#2E9B6F}
+    .stat-ico.amber{background:#FFF6E6;color:#D89A2B}
+    .stat-ico.slate{background:#F0F4F4;color:#607577}
+    .stat-label{font-size:13px;color:#6a7a7d;margin-bottom:2px}
+    .stat-value{font-size:24px;font-weight:800;color:var(--ink);line-height:1.1}
+
+    .section-head{
+      margin-top:28px;
+      display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+      flex-wrap:wrap;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:28px;
+      line-height:1.2;
+      font-weight:800;
+      color:var(--ink);
+    }
+    .section-head p{
+      margin:6px 0 0;
+      color:#6b7c7f;
+      font-size:14px;
+    }
+    .count-badge{
+      background:#EEF5F5;
+      color:#567275;
+      padding:8px 14px;
+      border-radius:20px;
+      font-size:13px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .filters{
+      margin-top:18px;
+      display:flex;gap:10px;flex-wrap:wrap;
+    }
+    .filter-pill{
+      padding:10px 16px;
+      border-radius:22px;
+      border:1px solid #DCE7E7;
+      background:#fff;
+      color:#587073;
+      font-size:14px;
+      font-weight:600;
+      transition:.15s;
+    }
+    .filter-pill:hover{border-color:#b9cece;color:var(--ink)}
+    .filter-pill.active{
+      background:var(--teal);
+      color:#fff;
+      border-color:var(--teal);
+      box-shadow:0 4px 10px rgba(31,111,120,.18);
+    }
+
+    /* GRID */
+    .books-grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:20px;
+    }
+    .book-card{
+      background:#fff;
+      border:1px solid #E6ECEC;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 2px 6px rgba(0,0,0,.03);
+      transition:transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+      display:flex;flex-direction:column;
+      min-width:0;
+    }
+    .book-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 28px rgba(30,61,66,.12);
+    }
+    .book-cover{
+      aspect-ratio:3/4;
+      background:#E9EFEF;
+      position:relative;
+      overflow:hidden;
+    }
+    .book-cover img{
+      width:100%;height:100%;object-fit:cover;display:block;
+      transition:transform .35s ease;
+      background:#dfe8e8;
+    }
+    .book-card:hover .book-cover img{transform:scale(1.02)}
+    .badge{
+      position:absolute;top:12px;right:12px;
+      padding:6px 10px;
+      border-radius:8px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.2px;
+      box-shadow:0 2px 8px rgba(0,0,0,.10);
+    }
+    .badge.ok{background:#EAF7F1;color:#248A60}
+    .badge.no{background:#FFF1F1;color:#D05A5A}
+    .book-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+    .book-cat{
+      font-size:11px;
+      font-weight:800;
+      color:var(--teal);
+      text-transform:uppercase;
+      letter-spacing:.7px;
+    }
+    .book-title{
+      margin:0;
+      font-size:17px;
+      line-height:1.35;
+      font-weight:800;
+      color:#22383B;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      min-height:2.7em;
+    }
+    .book-author{
+      font-size:13px;color:#6d7d80;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .book-meta{
+      margin-top:4px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-size:12px;color:#7a898b;
+    }
+    .book-meta .avail{color:#2E9B6F;font-weight:700}
+    .book-meta .na{color:#D06A6A;font-weight:700}
+
+    /* EMPTY */
+    .empty{
+      margin-top:30px;
+      padding:60px 24px;
+      background:#fff;
+      border:1px dashed #D7E5E5;
+      border-radius:20px;
+      text-align:center;
+      color:#6d7d80;
+    }
+    .empty-ico{
+      width:72px;height:72px;margin:0 auto 16px;
+      background:#F2F7F7;border-radius:20px;color:#8aa0a2;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .empty-ico svg{width:36px;height:36px}
+    .empty h3{margin:0;font-size:20px;color:var(--ink)}
+    .empty p{margin:8px 0 0;font-size:14px}
+
+    .footer{
+      padding:28px 24px 36px;
+      text-align:center;
+      color:#7a8a8c;
+      font-size:13px;
+    }
+    /* MODAL */
+    .modal-overlay{
+      position:fixed;inset:0;z-index:100;
+      background:rgba(30,45,48,.42);
+      display:none;align-items:center;justify-content:center;
+      padding:24px;
+      overflow-y:auto;
+    }
+    .modal-overlay.show{display:flex}
+    .modal{
+      width:min(980px, 100%);
+      background:#fff;
+      border-radius:22px;
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+      margin:auto;
+      position:relative;
+      animation:pop .18s ease-out;
+    }
+    @keyframes pop{from{transform:translateY(8px);opacity:.6}to{transform:translateY(0);opacity:1}}
+    .modal-close{
+      position:absolute;top:14px;right:14px;z-index:5;
+      width:40px;height:40px;border-radius:12px;border:none;
+      background:rgba(255,255,255,.9);color:#506264;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 2px 8px rgba(0,0,0,.08);
+    }
+    .modal-close:hover{background:#fff;color:var(--ink)}
+    .modal-close svg{width:20px;height:20px}
+    .modal-body{display:flex;min-height:520px}
+    .modal-cover{
+      width:42%;
+      min-width:320px;
+      background:#E9EFEF;
+      position:relative;
+    }
+    .modal-cover img{width:100%;height:100%;object-fit:cover;display:block;min-height:520px}
+    .modal-info{
+      flex:1;min-width:0;
+      padding:36px 36px 28px;
+      display:flex;flex-direction:column;
+    }
+    .modal-cat{
+      display:inline-flex;align-self:flex-start;
+      padding:8px 14px;border-radius:20px;
+      background:#EDF6F6;color:var(--teal);
+      font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+    }
+    .modal-title{
+      margin:16px 0 0;
+      font-size:34px;line-height:1.2;font-weight:800;color:var(--ink);
+      letter-spacing:-.3px;
+    }
+    .modal-author{margin:10px 0 0;font-size:17px;color:#617275}
+    .modal-meta{
+      margin-top:22px;
+      display:grid;grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:16px;
+      padding:18px 0;
+      border-top:1px solid #EAEFEF;
+      border-bottom:1px solid #EAEFEF;
+    }
+    .meta-label{font-size:12px;color:#7a8a8c;margin-bottom:6px;font-weight:600}
+    .meta-value{font-size:15px;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:8px}
+    .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+    .dot.ok{background:#35A673}
+    .dot.no{background:#D96A6A}
+    .modal-desc-label{margin-top:22px;font-size:14px;font-weight:800;color:var(--ink)}
+    .modal-desc{margin:10px 0 0;color:#5f6f72;line-height:1.8;font-size:15px}
+    .modal-actions{
+      margin-top:auto;
+      padding-top:28px;
+      display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    }
+    .btn-primary.solid{
+      width:auto;min-width:180px;padding:0 28px;margin:0;
+    }
+    .btn-secondary{
+      height:50px;padding:0 24px;
+      border-radius:12px;border:1px solid #D5E3E3;
+      background:#fff;color:#557073;
+      font-size:15px;font-weight:700;
+    }
+    .btn-secondary:hover{background:#f7fafa;color:var(--ink)}
+    .borrowed-note{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:12px 16px;border-radius:12px;
+      background:#FFF8EB;border:1px solid #F3E2B8;color:#A86A10;
+      font-size:14px;font-weight:600;
+    }
+    .borrowed-note svg{width:18px;height:18px;flex:0 0 auto}
+
+    /* TOAST */
+    .toast-wrap{
+      position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+      z-index:200;display:flex;flex-direction:column;gap:10px;
+      width:min(560px, calc(100vw - 32px));
+      pointer-events:none;
+    }
+    .toast{
+      pointer-events:auto;
+      background:#1f3f43;color:#fff;
+      padding:14px 18px;border-radius:14px;
+      box-shadow:0 10px 24px rgba(0,0,0,.18);
+      font-size:14px;font-weight:600;
+      display:flex;align-items:flex-start;gap:10px;
+      animation:toastIn .2s ease-out, toastOut .2s ease-in 3.2s forwards;
+    }
+    .toast.success{background:#2E8F68}
+    .toast.warn{background:#D8942A}
+    .toast.info{background:#2F6F78}
+    .toast svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px}
+    @keyframes toastIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes toastOut{from{transform:translateY(0);opacity:1}to{transform:translateY(10px);opacity:0}}
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px){
+      .books-grid{grid-template-columns:repeat(3, minmax(0,1fr));}
+      .stats{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (max-width: 900px){
+      .login-wrap{flex-direction:column;align-items:stretch;gap:10px}
+      .form-card{width:100%;flex:none;max-width:520px;margin:0 auto}
+      .hero{max-width:520px;margin:0 auto;padding:8px 0}
+      .topbar-inner{flex-wrap:wrap;gap:14px;padding:14px 20px}
+      .brand{min-width:0}
+      .searchbar{order:3;flex-basis:100%;max-width:none;margin:0}
+      .topbar-right{margin-left:auto}
+      .modal-body{flex-direction:column;min-height:0}
+      .modal-cover{width:100%;min-width:0;max-height:420px}
+      .modal-cover img{min-height:360px;max-height:420px}
+    }
+    @media (max-width: 700px){
+      .main{padding:20px 16px 40px}
+      .books-grid{grid-template-columns:repeat(2, minmax(0,1fr));gap:14px}
+      .stat-value{font-size:22px}
+      .hero h1{font-size:34px}
+      .modal-info{padding:24px 20px}
+      .modal-title{font-size:28px}
+      .modal-meta{grid-template-columns:1fr;gap:14px}
+      .user-greet{display:none}
+    }
+    @media (max-width: 460px){
+      .books-grid{grid-template-columns:1fr;}
+      .stats{grid-template-columns:1fr 1fr;gap:10px}
+      .stat-card{padding:14px 12px}
+      .stat-label{font-size:12px}
+      .login-page{padding:16px}
+      .form-card{padding:22px}
+      .section-head h2{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="login-page">
+    <div class="login-wrap">
+      <div class="hero">
+        <div class="hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.5c-1.5-1.2-3.5-1.8-6-1.8H4v12h2c2.5 0 4.5.6 6 1.8"/>
+            <path d="M12 6.5c1.5-1.2 3.5-1.8 6-1.8h2v12h-2c-2.5 0-4.5.6-6 1.8"/>
+            <path d="M12 6.5v12"/>
+          </svg>
+        </div>
+        <h1>DINA Library</h1>
+        <p class="subtitle">Sistem Informasi Perpustakaan</p>
+        <p class="desc">Masuk untuk menjelajahi katalog, mencari buku, dan melakukan pemesanan koleksi perpustakaan dengan mudah.</p>
+        <div class="chips">
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span>Pencarian cepat</span>
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5h11a2 2 0 0 1 2 2V19H6a2 2 0 0 1-2-2V5.5z"/><path d="M7 5.5V19"/></svg>
+            <span>Katalog lengkap</span>
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h10a2 2 0 0 1 2 2v14l-7-4-7 4V6a2 2 0 0 1 2-2z"/><path d="M9 9h6"/></svg>
+            <span>Pesan buku</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Masuk ke Akun</h2>
+        <p class="form-sub">Silakan masuk untuk melanjutkan.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label class="label" for="nameInput">Nama Pengguna</label>
+            <div class="input-wrap">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+              </span>
+              <input id="nameInput" class="input" type="text" autocomplete="username" placeholder="Masukkan nama Anda" />
+            </div>
+            <div id="nameError" class="error-msg" aria-live="polite"></div>
+          </div>
+
+          <div class="field" style="margin-top:8px;">
+            <label class="label" for="passInput">Kata Sandi</label>
+            <div class="input-wrap">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+              </span>
+              <input id="passInput" class="input has-suffix" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" />
+              <button type="button" id="togglePass" class="toggle-pass" aria-label="Tampilkan kata sandi" title="Tampilkan">
+                <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+                  <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </button>
+            </div>
+            <div id="passError" class="error-msg" aria-live="polite"></div>
+          </div>
+
+          <div class="form-row">
+            <button type="button" id="forgotBtn" class="link-btn">Lupa kata sandi?</button>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn-primary">
+            <span id="loginBtnText">Masuk</span>
+          </button>
+
+          <p class="demo-note">Demo: masukkan nama apa saja dan kata sandi minimal 6 karakter.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- APP -->
+  <div id="appPage" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.5c-1.5-1.2-3.5-1.8-6-1.8H4v12h2c2.5 0 4.5.6 6 1.8"/>
+              <path d="M12 6.5c1.5-1.2 3.5-1.8 6-1.8h2v12h-2c-2.5 0-4.5.6-6 1.8"/>
+              <path d="M12 6.5v12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">DINA Library</div>
+            <div class="brand-sub">Sistem Informasi Perpustakaan</div>
+          </div>
+        </div>
+
+        <div class="searchbar">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </span>
+          <input id="searchInput" class="search-input" type="text" placeholder="Cari judul, penulis, atau kategori..." aria-label="Cari buku" autocomplete="off" />
+          <button id="clearSearch" class="search-clear" type="button" aria-label="Hapus pencarian" title="Hapus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-greet">Halo, <strong id="greetName">Pengguna</strong></div>
+          <button id="logoutBtn" class="btn-ghost" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
+            </svg>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stats" aria-label="Ringkasan koleksi">
+        <div class="stat-card">
+          <div class="stat-ico teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5h11a2 2 0 0 1 2 2V19H6a2 2 0 0 1-2-2V5.5z"/><path d="M7 5.5V19"/><path d="M17 8h1a2 2 0 0 1 2 2V19H17"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Total Koleksi</div>
+            <div id="statTotal" class="stat-value">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7l-8.5 9L7 11.5"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Tersedia</div>
+            <div id="statAvailable" class="stat-value">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h10a2 2 0 0 1 2 2v14l-7-4-7 4V6a2 2 0 0 1 2-2z"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Dipesan</div>
+            <div id="statBorrowed" class="stat-value">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico slate" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v4H4zM14 16h6v4h-6z"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Kategori</div>
+            <div id="statCategory" class="stat-value">0</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <div>
+          <h2>Katalog Buku</h2>
+          <p>Jelajahi dan temukan buku favorit Anda</p>
+        </div>
+        <div id="countBadge" class="count-badge">0 buku</div>
+      </div>
+
+      <div id="filters" class="filters" aria-label="Filter kategori">
+        <!-- rendered by JS -->
+      </div>
+
+      <div id="booksGrid" class="books-grid" aria-label="Daftar buku">
+        <!-- rendered by JS -->
+      </div>
+
+      <div id="emptyState" class="empty hidden">
+        <div class="empty-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><path d="M9 13h6M9 17h4"/></svg>
+        </div>
+        <h3>Buku tidak ditemukan</h3>
+        <p>Coba gunakan kata kunci lain atau ubah filter kategori.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      &copy; 2026 DINA Library &middot; Sistem Informasi Perpustakaan
+    </footer>
+  </div>
+  <!-- BOOK DETAIL MODAL -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-body">
+        <div class="modal-cover">
+          <img id="modalCover" src="" alt="" />
+        </div>
+        <div class="modal-info">
+          <span id="modalCat" class="modal-cat">Kategori</span>
+          <h2 id="modalTitle" class="modal-title">Judul Buku</h2>
+          <p id="modalAuthor" class="modal-author">Penulis</p>
+
+          <div class="modal-meta">
+            <div>
+              <div class="meta-label">Tahun Terbit</div>
+              <div id="modalYear" class="meta-value">-</div>
+            </div>
+            <div>
+              <div class="meta-label">Kategori</div>
+              <div id="modalCatMeta" class="meta-value">-</div>
+            </div>
+            <div>
+              <div class="meta-label">Status</div>
+              <div id="modalStatus" class="meta-value"><span class="dot ok"></span><span>Tersedia</span></div>
+            </div>
+          </div>
+
+          <div class="modal-desc-label">Deskripsi</div>
+          <p id="modalDesc" class="modal-desc"></p>
+
+          <div class="modal-actions">
+            <button id="borrowBtn" class="btn-primary solid" type="button">Pesan Buku Ini</button>
+            <div id="borrowedNote" class="borrowed-note hidden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Buku ini sedang dipinjam</span>
+            </div>
+            <button id="modalCloseBtn" class="btn-secondary" type="button">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    (function () {
+      'use strict';
+
+      const BOOKS = [
+        { id: 'laskar-pelangi', title: 'Laskar Pelangi', author: 'Andrea Hirata', category: 'Novel', year: '2005',
+          coverUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80',
+          description: 'Kisah inspiratif tentang persahabatan dan pendidikan.', available: true },
+        { id: 'bumi-manusia', title: 'Bumi Manusia', author: 'Pramoedya Ananta Toer', category: 'Novel', year: '1980',
+          coverUrl: 'https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=900&q=80',
+          description: 'Perjalanan Minke dalam pusaran sejarah kolonial.', available: true },
+        { id: 'clean-code', title: 'Clean Code', author: 'Robert C. Martin', category: 'Teknologi', year: '2008',
+          coverUrl: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80',
+          description: 'Panduan menulis kode yang rapi, mudah dibaca, dan terawat.', available: false },
+        { id: 'atomic-habits', title: 'Atomic Habits', author: 'James Clear', category: 'Pengembangan Diri', year: '2018',
+          coverUrl: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
+          description: 'Langkah kecil yang konsisten untuk perubahan besar.', available: true },
+        { id: 'sapiens', title: 'Sapiens', author: 'Yuval Noah Harari', category: 'Sejarah', year: '2011',
+          coverUrl: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=900&q=80',
+          description: 'Ringkas perjalanan sejarah umat manusia.', available: true },
+        { id: 'pragmatic-programmer', title: 'The Pragmatic Programmer', author: 'Andrew Hunt & David Thomas', category: 'Teknologi', year: '1999',
+          coverUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
+          description: 'Prinsip praktis untuk menjadi pengembang yang efektif.', available: false },
+        { id: 'negeri-5-menara', title: 'Negeri 5 Menara', author: 'Ahmad Fuadi', category: 'Novel', year: '2009',
+          coverUrl: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=80',
+          description: 'Man jadda wajada: kisah perjuangan santri bermimpi besar.', available: true },
+        { id: 'pengantar-ilmu-perpustakaan', title: 'Pengantar Ilmu Perpustakaan', author: 'Sulistyo-Basuki', category: 'Referensi', year: '1991',
+          coverUrl: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80',
+          description: 'Dasar-dasar dunia perpustakaan dan pengelolaan informasi.', available: true }
+      ];
+
+      const STORAGE_KEY = 'dina_library_state_v1';
+      const state = {
+        user: null,
+        books: BOOKS.map(function (b) { return Object.assign({}, b); }),
+        category: 'Semua',
+        query: '',
+        activeBookId: null
+      };
+
+      // Elements
+      const loginPage = document.getElementById('loginPage');
+      const appPage = document.getElementById('appPage');
+      const loginForm = document.getElementById('loginForm');
+      const nameInput = document.getElementById('nameInput');
+      const passInput = document.getElementById('passInput');
+      const nameError = document.getElementById('nameError');
+      const passError = document.getElementById('passError');
+      const togglePass = document.getElementById('togglePass');
+      const loginBtn = document.getElementById('loginBtn');
+      const loginBtnText = document.getElementById('loginBtnText');
+      const forgotBtn = document.getElementById('forgotBtn');
+      const greetName = document.getElementById('greetName');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearch = document.getElementById('clearSearch');
+      const filtersEl = document.getElementById('filters');
+      const gridEl = document.getElementById('booksGrid');
+      const emptyEl = document.getElementById('emptyState');
+      const countBadge = document.getElementById('countBadge');
+      const statTotal = document.getElementById('statTotal');
+      const statAvailable = document.getElementById('statAvailable');
+      const statBorrowed = document.getElementById('statBorrowed');
+      const statCategory = document.getElementById('statCategory');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalClose = document.getElementById('modalClose');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalCover = document.getElementById('modalCover');
+      const modalCat = document.getElementById('modalCat');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalAuthor = document.getElementById('modalAuthor');
+      const modalYear = document.getElementById('modalYear');
+      const modalCatMeta = document.getElementById('modalCatMeta');
+      const modalStatus = document.getElementById('modalStatus');
+      const modalDesc = document.getElementById('modalDesc');
+      const borrowBtn = document.getElementById('borrowBtn');
+      const borrowedNote = document.getElementById('borrowedNote');
+      const toastWrap = document.getElementById('toastWrap');
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.user === 'string' && saved.user.trim()) state.user = saved.user;
+            if (Array.isArray(saved.books)) {
+              state.books = BOOKS.map(function (b) {
+                var found = saved.books.find(function (s) { return s && s.id === b.id; });
+                return Object.assign({}, b, { available: found ? !!found.available : b.available });
+              });
+            }
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            user: state.user,
+            books: state.books.map(function (b) { return { id: b.id, available: b.available }; })
+          }));
+        } catch (e) { /* ignore */ }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalize(str) {
+        return String(str).toLowerCase();
+      }
+
+      function showToast(message, type) {
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type || 'info');
+        var icon = '';
+        if (type === 'success') {
+          icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>';
+        } else if (type === 'warn') {
+          icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg>';
+        } else {
+          icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+        }
+        el.innerHTML = icon + '<span>' + escapeHtml(message) + '</span>';
+        toastWrap.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3400);
+      }
+
+      function getCategories() {
+        var cats = ['Semua'];
+        state.books.forEach(function (b) { if (cats.indexOf(b.category) === -1) cats.push(b.category); });
+        return cats;
+      }
+
+      function getFilteredBooks() {
+        var q = normalize(state.query).trim();
+        return state.books.filter(function (b) {
+          var matchCat = state.category === 'Semua' || b.category === state.category;
+          var hay = normalize(b.title + ' ' + b.author + ' ' + b.category);
+          var matchQ = !q || hay.indexOf(q) !== -1;
+          return matchCat && matchQ;
+        });
+      }
+
+      function renderStats() {
+        var total = state.books.length;
+        var available = state.books.filter(function (b) { return b.available; }).length;
+        var borrowed = total - available;
+        var cats = getCategories().length - 1;
+        statTotal.textContent = total;
+        statAvailable.textContent = available;
+        statBorrowed.textContent = borrowed;
+        statCategory.textContent = cats;
+      }
+
+      function renderFilters() {
+        var cats = getCategories();
+        if (cats.indexOf(state.category) === -1) state.category = 'Semua';
+        filtersEl.innerHTML = cats.map(function (cat) {
+          var active = cat === state.category ? ' active' : '';
+          return '<button type="button" class="filter-pill' + active + '" data-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</button>';
+        }).join('');
+      }
+
+      function renderBooks() {
+        var books = getFilteredBooks();
+        countBadge.textContent = books.length + ' buku';
+        if (books.length === 0) {
+          gridEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        gridEl.innerHTML = books.map(function (b) {
+          var badge = b.available
+            ? '<span class="badge ok">Tersedia</span>'
+            : '<span class="badge no">Dipinjam</span>';
+          var meta = b.available
+            ? '<span class="avail">Tersedia</span>'
+            : '<span class="na">Dipinjam</span>';
+          return '' +
+            '<article class="book-card" data-id="' + escapeHtml(b.id) + '" tabindex="0" role="button" aria-label="Lihat detail ' + escapeHtml(b.title) + '">' +
+              '<div class="book-cover">' +
+                '<img src="' + escapeHtml(b.coverUrl) + '" alt="Sampul ' + escapeHtml(b.title) + '" loading="lazy" onerror="this.style.background=\'#dfe8e8\';this.style.objectFit=\'contain\';this.src=\'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="#E9EFEF"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#7A8A8D" font-family="Segoe UI,Arial" font-size="28">Sampul tidak tersedia</text></svg>') + '\';" />' +
+                badge +
+              '</div>' +
+              '<div class="book-body">' +
+                '<div class="book-cat">' + escapeHtml(b.category) + '</div>' +
+                '<h3 class="book-title" title="' + escapeHtml(b.title) + '">' + escapeHtml(b.title) + '</h3>' +
+                '<div class="book-author" title="' + escapeHtml(b.author) + '">' + escapeHtml(b.author) + '</div>' +
+                '<div class="book-meta"><span>' + escapeHtml(b.year) + '</span>' + meta + '</div>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+      }
+
+      function renderAll() {
+        renderStats();
+        renderFilters();
+        renderBooks();
+      }
+      function openModal(bookId) {
+        var book = state.books.find(function (b) { return b.id === bookId; });
+        if (!book) return;
+        state.activeBookId = bookId;
+        modalCover.src = book.coverUrl;
+        modalCover.alt = 'Sampul ' + book.title;
+        modalCover.onerror = function () {
+          this.onerror = null;
+          this.style.background = '#dfe8e8';
+          this.style.objectFit = 'contain';
+          this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="#E9EFEF"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#7A8A8D" font-family="Segoe UI,Arial" font-size="28">Sampul tidak tersedia</text></svg>');
+        };
+        modalCover.style.objectFit = 'cover';
+        modalCat.textContent = book.category;
+        modalTitle.textContent = book.title;
+        modalAuthor.textContent = book.author;
+        modalYear.textContent = book.year;
+        modalCatMeta.textContent = book.category;
+        modalDesc.textContent = book.description;
+        updateModalStatus(book);
+        modalOverlay.classList.add('show');
+        modalOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalClose.focus();
+      }
+
+      function updateModalStatus(book) {
+        if (book.available) {
+          modalStatus.innerHTML = '<span class="dot ok"></span><span style="color:#2E8B63">Tersedia</span>';
+          borrowBtn.classList.remove('hidden');
+          borrowBtn.disabled = false;
+          borrowedNote.classList.add('hidden');
+        } else {
+          modalStatus.innerHTML = '<span class="dot no"></span><span style="color:#D06A6A">Dipinjam</span>';
+          borrowBtn.classList.add('hidden');
+          borrowedNote.classList.remove('hidden');
+        }
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove('show');
+        modalOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        state.activeBookId = null;
+      }
+
+      function borrowActiveBook() {
+        var book = state.books.find(function (b) { return b.id === state.activeBookId; });
+        if (!book) return;
+        if (!book.available) {
+          showToast('Buku ini sedang dipinjam.', 'warn');
+          return;
+        }
+        book.available = false;
+        saveState();
+        renderAll();
+        updateModalStatus(book);
+        showToast('Berhasil memesan "' + book.title + '". Silakan ambil di meja layanan.', 'success');
+      }
+
+      function showApp() {
+        loginPage.classList.add('hidden');
+        appPage.classList.remove('hidden');
+        greetName.textContent = state.user || 'Pengguna';
+        renderAll();
+      }
+
+      function showLogin() {
+        appPage.classList.add('hidden');
+        loginPage.classList.remove('hidden');
+        closeModal();
+      }
+
+      function handleLogin(e) {
+        e.preventDefault();
+        var name = nameInput.value.trim();
+        var pass = passInput.value;
+        var ok = true;
+
+        nameError.textContent = '';
+        passError.textContent = '';
+
+        if (!name) {
+          nameError.textContent = 'Nama pengguna wajib diisi';
+          ok = false;
+        } else if (name.length < 3) {
+          nameError.textContent = 'Nama minimal 3 karakter';
+          ok = false;
+        }
+
+        if (!pass) {
+          passError.textContent = 'Kata sandi wajib diisi';
+          ok = false;
+        } else if (pass.length < 6) {
+          passError.textContent = 'Kata sandi minimal 6 karakter';
+          ok = false;
+        }
+
+        if (!ok) return;
+
+        loginBtn.disabled = true;
+        loginBtnText.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Memproses...</span>';
+
+        setTimeout(function () {
+          state.user = name;
+          saveState();
+          loginBtn.disabled = false;
+          loginBtnText.textContent = 'Masuk';
+          passInput.value = '';
+          showApp();
+          showToast('Selamat datang, ' + name + '!', 'success');
+        }, 600);
+      }
+
+      function logout() {
+        state.user = null;
+        state.query = '';
+        state.category = 'Semua';
+        searchInput.value = '';
+        clearSearch.classList.remove('show');
+        saveState();
+        showLogin();
+        nameInput.focus();
+      }
+
+      function resetBorrowedForDemo() {
+        // keep borrowed status persisted; no reset button in UI (matches Flutter behavior)
+      }
+      // Events
+      loginForm.addEventListener('submit', handleLogin);
+
+      nameInput.addEventListener('input', function () { nameError.textContent = ''; });
+      passInput.addEventListener('input', function () { passError.textContent = ''; });
+
+      togglePass.addEventListener('click', function () {
+        var isHidden = passInput.type === 'password';
+        passInput.type = isHidden ? 'text' : 'password';
+        togglePass.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        togglePass.title = isHidden ? 'Sembunyikan' : 'Tampilkan';
+        document.getElementById('eyeIcon').innerHTML = isHidden
+          ? '<path d="M3 3l18 18"/><path d="M10.6 10.7a2 2 0 0 0 2.7 2.7"/><path d="M9.5 5.1A11.4 11.4 0 0 1 12 4.8c6.5 0 10 7.2 10 7.2a15.6 15.6 0 0 1-3.8 4.7M6.2 6.3C2.8 8.2 1 12 1 12s3.5 7.2 11 7.2c1.7 0 3.2-.5 4.6-1.1"/>'
+          : '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/>';
+      });
+
+      forgotBtn.addEventListener('click', function () {
+        showToast('Demo: gunakan nama apa saja dan kata sandi minimal 6 karakter.', 'info');
+      });
+
+      logoutBtn.addEventListener('click', logout);
+
+      searchInput.addEventListener('input', function (e) {
+        state.query = e.target.value;
+        clearSearch.classList.toggle('show', state.query.length > 0);
+        renderBooks();
+      });
+
+      clearSearch.addEventListener('click', function () {
+        state.query = '';
+        searchInput.value = '';
+        clearSearch.classList.remove('show');
+        renderBooks();
+        searchInput.focus();
+      });
+
+      filtersEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-cat');
+        renderFilters();
+        renderBooks();
+      });
+
+      gridEl.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-id]');
+        if (!card) return;
+        openModal(card.getAttribute('data-id'));
+      });
+
+      gridEl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var card = e.target.closest('[data-id]');
+        if (!card) return;
+        e.preventDefault();
+        openModal(card.getAttribute('data-id'));
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', function (e) {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('show')) closeModal();
+      });
+
+      borrowBtn.addEventListener('click', borrowActiveBook);
+
+      // Init
+      loadState();
+      // Ensure defaults are present if storage was empty/corrupt
+      if (!Array.isArray(state.books) || state.books.length === 0) {
+        state.books = BOOKS.map(function (b) { return Object.assign({}, b); });
+      }
+      // Merge any new books from source while keeping availability
+      var merged = BOOKS.map(function (b) {
+        var found = state.books.find(function (s) { return s.id === b.id; });
+        return Object.assign({}, b, { available: found ? !!found.available : b.available });
+      });
+      state.books = merged;
+
+      if (state.user) {
+        showApp();
+      } else {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>
